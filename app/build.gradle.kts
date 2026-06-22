@@ -1,17 +1,18 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.ksp) // Đã thêm plugin KSP theo yêu cầu
+    alias(libs.plugins.ksp)
 }
 
 android {
     namespace = "com.example.financeapp"
-    compileSdk = 36
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.example.financeapp"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
@@ -31,13 +32,15 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
     buildFeatures {
         compose = true
     }
 }
 
 dependencies {
-    // Các thư viện mặc định ban đầu
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -55,8 +58,6 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
-    // ==== THÊM MỚI THEO YÊU CẦU ====
-
     // Navigation
     implementation(libs.navigation.compose)
 
@@ -72,7 +73,7 @@ dependencies {
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
 
-    // ==== 🛠️ BỔ SUNG: RETROFIT & GSON CONVERTER (Bước 5) ====
+    // Retrofit
     implementation(libs.retrofit.core)
     implementation(libs.retrofit.converter.gson)
 }
